@@ -25,4 +25,12 @@ public interface IAnalogIoDevice : IDevice
     uint GetAnalogInputDWord(int channel);
     int GetAnalogInputSignedDWord(int channel);
     double GetAnalogInputDouble(int channel);
+
+    // Returns volts, one array per entry of channels in the same order.
+    double[][] AcquireAnalogInputs(
+        int[] channels,
+        double sampleRate,
+        int sampleCount,
+        out double actualSampleRate
+    );
 }
