@@ -3,7 +3,7 @@ using Dict = System.Collections.Generic.Dictionary<string, object?>;
 
 namespace ControlBeeAbstract.Devices;
 
-public interface IMotionDevice : IDevice
+public interface IMotionDevice : IDevice, ISpecialCommand
 {
     void Enable(int channel, bool value);
     bool IsEnabled(int channel);
@@ -133,7 +133,15 @@ public interface IMotionDevice : IDevice
 
     void ResolveSync(int slaveChannel);
 
-    void SpecialCommand(int channel, Dict data);
+    // Kept void because existing motion drivers implement it; the default below bridges it to ISpecialCommand.
+    new void SpecialCommand(int channel, Dict data);
+
+    object? ISpecialCommand.SpecialCommand(int channel, Dict data)
+    {
+        SpecialCommand(channel, data);
+        return null;
+    }
+
     void ExecutePreparedMoves();
     void ExecutePreparedMovesWhenCountIs(int count);
     void ClearPreparedMoves();
